@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bar Mayla - Daniel Lafleur</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --black:      #0f0a06;
+            --chocolate:  #2c1810;
+            --gold:       #c9a96e;
+            --gold-light: #e2c99a;
+            --gold-dim:   #8b6914;
+            --cream:      #f5efe6;
+            --cream-dim:  rgba(245, 239, 230, 0.6);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--black);
+            color: var(--cream);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ─── NAV ──────────────────────────────── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            padding: 1.4rem 5vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 10, 6, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(201, 169, 110, 0.15);
+        }
+
+        .nav-back {
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: color 0.25s;
+        }
+
+        .nav-back:hover { color: var(--gold-light); }
+
+        .nav-brand {
+            font-family: 'Cormorant', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .nav-project {
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(201, 169, 110, 0.5);
+        }
+
+        /* ─── HERO (video) ──────────────────────── */
+        .hero {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.45) saturate(0.7);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(to bottom, rgba(15,10,6,0.5) 0%, transparent 30%, rgba(15,10,6,0.8) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            text-align: center;
+            padding: 0 5vw;
+        }
+
+        .hero-rule-top {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, transparent, var(--gold));
+            margin: 0 auto 2rem;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant', serif;
+            font-size: clamp(4.5rem, 12vw, 9rem);
+            font-weight: 300;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--cream);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant', serif;
+            font-style: italic;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 300;
+            color: var(--gold);
+            letter-spacing: 0.12em;
+            margin-bottom: 2rem;
+        }
+
+        .hero-rule-hor {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .hero-rule-hor::before,
+        .hero-rule-hor::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 1px;
+            background: rgba(201, 169, 110, 0.4);
+        }
+
+        .hero-rule-hor span {
+            font-size: 0.65rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: rgba(201, 169, 110, 0.5);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.62rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: rgba(201, 169, 110, 0.45);
+        }
+
+        .hero-scroll::after {
+            content: '';
+            width: 1px;
+            height: 36px;
+            background: linear-gradient(to bottom, rgba(201, 169, 110, 0.45), transparent);
+            animation: scrollPulse 2s infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.45; }
+            50% { opacity: 0.9; }
+        }
+
+        /* ─── BRIEF ─────────────────────────────── */
+        .brief {
+            padding: 7rem 5vw;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .brief-ornament {
+            font-family: 'Cormorant', serif;
+            font-size: 3rem;
+            color: rgba(201, 169, 110, 0.25);
+            line-height: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .brief h2 {
+            font-family: 'Cormorant', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            margin-bottom: 1.5rem;
+        }
+
+        .brief p {
+            font-size: 0.92rem;
+            font-weight: 300;
+            color: var(--cream-dim);
+            line-height: 1.9;
+            margin-bottom: 1rem;
+        }
+
+        .brief-meta {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(201, 169, 110, 0.15);
+        }
+
+        .meta-item label {
+            display: block;
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--gold-dim);
+            margin-bottom: 0.4rem;
+        }
+
+        .meta-item span {
+            font-size: 0.85rem;
+            color: var(--cream);
+        }
+
+        /* ─── SECTION HEAD ──────────────────────── */
+        .section-head {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            padding: 0 5vw;
+        }
+
+        .section-head::before,
+        .section-head::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(201, 169, 110, 0.15);
+        }
+
+        .section-head h2 {
+            font-family: 'Cormorant', serif;
+            font-size: 1.6rem;
+            font-weight: 400;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--gold);
+            white-space: nowrap;
+        }
+
+        /* ─── VIDEO GALLERY ─────────────────────── */
+        .video-section {
+            padding: 5rem 0;
+            background: var(--chocolate);
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            padding: 0 5vw;
+        }
+
+        .video-item {
+            position: relative;
+            background: var(--black);
+        }
+
+        .video-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(201, 169, 110, 0.2);
+            z-index: 1;
+            pointer-events: none;
+            transition: border-color 0.35s;
+        }
+
+        .video-item:hover::before {
+            border-color: rgba(201, 169, 110, 0.5);
+        }
+
+        .video-item video {
+            width: 100%;
+            display: block;
+            aspect-ratio: 9/16;
+            object-fit: cover;
+        }
+
+        .video-caption {
+            padding: 1rem 1.2rem;
+            background: var(--chocolate);
+        }
+
+        .video-caption span {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold-dim);
+        }
+
+        /* ─── IMAGE GALLERY ─────────────────────── */
+        .image-section {
+            padding: 5rem 0;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            padding: 0 5vw;
+        }
+
+        .image-frame {
+            position: relative;
+            padding: 10px;
+            background: var(--chocolate);
+        }
+
+        /* Double gold border effect */
+        .image-frame::before {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            border: 1px solid rgba(201, 169, 110, 0.35);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .image-frame::after {
+            content: '';
+            position: absolute;
+            inset: 7px;
+            border: 1px solid rgba(201, 169, 110, 0.15);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .image-frame img {
+            width: 100%;
+            display: block;
+            filter: brightness(0.92) saturate(0.9);
+            transition: filter 0.4s, transform 0.5s;
+        }
+
+        .image-frame:hover img {
+            filter: brightness(1) saturate(1);
+            transform: scale(1.01);
+        }
+
+        .image-label {
+            padding: 1rem 0 0;
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold-dim);
+            text-align: center;
+        }
+
+        /* ─── BACK LINK ─────────────────────────── */
+        .back-section {
+            padding: 5rem 5vw;
+            text-align: center;
+            border-top: 1px solid rgba(201, 169, 110, 0.1);
+        }
+
+        .back-link {
+            font-family: 'Cormorant', serif;
+            font-size: 1.1rem;
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            transition: color 0.3s;
+        }
+
+        .back-link::before {
+            content: '←';
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover { color: var(--gold-light); }
+
+        /* ─── RESPONSIVE ────────────────────────── */
+        @media (max-width: 900px) {
+            .video-grid { grid-template-columns: 1fr; }
+            .image-grid { grid-template-columns: 1fr; gap: 2rem; }
+        }
+
+        @media (max-width: 600px) {
+            .brief-meta { flex-direction: column; gap: 1.5rem; }
+            .hero-title { letter-spacing: 0.1em; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ── NAVIGATION ────────────────────────────── -->
+    <nav>
+        <a href="index.html#work" class="nav-back">← Portfolio</a>
+        <span class="nav-brand">Daniel Lafleur</span>
+        <span class="nav-project">Bar Mayla</span>
+    </nav>
+
+    <!-- ── HERO ──────────────────────────────────── -->
+    <section class="hero">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="Assets/Bar%20Mayla/Bar%20Mayla%20ad%201.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <div class="hero-rule-top"></div>
+            <span class="hero-eyebrow">Campaign Work - 2024</span>
+            <h1 class="hero-title">Bar<br>Mayla</h1>
+            <p class="hero-subtitle">Your Home for Cocktails</p>
+            <div class="hero-rule-hor">
+                <span>Kingston, Ontario</span>
+            </div>
+        </div>
+
+        <div class="hero-scroll">Scroll</div>
+    </section>
+
+    <!-- ── PROJECT BRIEF ─────────────────────────── -->
+    <section class="brief">
+        <div class="brief-ornament">&#10022;</div>
+        <h2>A Launch Campaign for an Elevated Cocktail Destination</h2>
+        <p>
+            Bar Mayla commissioned a launch-focused series of social media advertisements aimed at establishing its presence as a new destination for elevated cocktails in Kingston. The goal was to create content that felt polished and welcoming while still reflecting the atmosphere and personality of the brand.
+        </p>
+        <p>
+            Each ad was designed with a different focus, including brand awareness, food promotion, and accessibility. Together, the campaign was built to work cohesively across Instagram and Facebook while staying consistent with Bar Mayla&rsquo;s identity.
+        </p>
+
+        <div class="brief-meta">
+            <div class="meta-item">
+                <label>Deliverables</label>
+                <span>3 Video Ads &middot; 2 Static Ads</span>
+            </div>
+            <div class="meta-item">
+                <label>Channels</label>
+                <span>Instagram &middot; Facebook</span>
+            </div>
+            <div class="meta-item">
+                <label>Focus</label>
+                <span>Brand Awareness &middot; Engagement</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── VIDEO GALLERY ──────────────────────────── -->
+    <div class="section-head">
+        <h2>Video Advertisements</h2>
+    </div>
+
+    <section class="video-section">
+        <div class="video-grid">
+
+            <div class="video-item">
+                <video controls>
+                    <source src="Assets/Bar%20Mayla/Bar%20Mayla%20ad%201.mp4" type="video/mp4">
+                </video>
+                <div class="video-caption">
+                    <span>Ad No. 1 - Brand Awareness</span>
+                </div>
+            </div>
+
+            <div class="video-item">
+                <video controls>
+                    <source src="Assets/Bar%20Mayla/Bar%20Mayla%20ad%202.mp4" type="video/mp4">
+                </video>
+                <div class="video-caption">
+                    <span>Ad No. 2 - Atmosphere</span>
+                </div>
+            </div>
+
+            <div class="video-item">
+                <video controls>
+                    <source src="Assets/Bar%20Mayla/Bar%20Mayla%20ad%203.mp4" type="video/mp4">
+                </video>
+                <div class="video-caption">
+                    <span>Ad No. 3 - Call to Action</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ── STATIC IMAGE ADS ───────────────────────── -->
+    <div class="section-head" style="margin-top: 5rem;">
+        <h2>Static Advertisements</h2>
+    </div>
+
+    <section class="image-section">
+        <div class="image-grid">
+
+            <div class="image-frame">
+                <img src="Assets/Bar%20Mayla/Bar%20Mayla%20ad%204.png" alt="Bar Mayla Cocktails Ad">
+                <p class="image-label">Ad No. 4 - Cocktail Showcase</p>
+            </div>
+
+            <div class="image-frame">
+                <img src="Assets/Bar%20Mayla/Bar%20Mayla%20ad%205.png" alt="Bar Mayla Open Ad">
+                <p class="image-label">Ad No. 5 - Now Open</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ── BACK LINK ──────────────────────────────── -->
+    <div class="back-section">
+        <a href="index.html#work" class="back-link">Back to Portfolio</a>
+    </div>
+
+</body>
+</html>

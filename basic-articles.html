@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editorial Work - Daniel Lafleur</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,800;1,400;1,600&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --paper:    #f5f0e8;
+            --paper-2:  #ece6d8;
+            --ink:      #1a1a1a;
+            --ink-mid:  #3a3a3a;
+            --ink-light:#666;
+            --red:      #cc2200;
+            --red-dark: #991a00;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'Merriweather', serif;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        /* ─── NAV ───────────────────────────────────── */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--ink);
+            padding: 0 5vw;
+            display: flex;
+            align-items: stretch;
+            justify-content: space-between;
+        }
+
+        .nav-back {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--paper);
+            text-decoration: none;
+            padding: 1rem 0;
+            border-right: 1px solid rgba(245,240,232,0.12);
+            padding-right: 2rem;
+            transition: color 0.25s;
+        }
+
+        .nav-back:hover { color: #e8c9a0; }
+
+        .nav-title {
+            display: flex;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--paper);
+            letter-spacing: 0.04em;
+        }
+
+        .nav-date {
+            display: flex;
+            align-items: center;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            color: rgba(245, 240, 232, 0.4);
+            padding-left: 2rem;
+            border-left: 1px solid rgba(245,240,232,0.12);
+        }
+
+        /* ─── MASTHEAD ──────────────────────────────── */
+        .masthead {
+            padding: 4rem 5vw 0;
+            text-align: center;
+            border-bottom: 3px double var(--ink);
+            padding-bottom: 2rem;
+        }
+
+        .masthead-vol {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 1rem;
+        }
+
+        .masthead-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 7vw, 5.5rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .masthead-sub {
+            font-family: 'Merriweather', serif;
+            font-style: italic;
+            font-size: 1rem;
+            font-weight: 300;
+            color: var(--ink-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .masthead-rules {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        .rule-thick { height: 3px; flex: 1; background: var(--ink); }
+        .rule-gap { width: 8px; }
+        .rule-thin { height: 1px; flex: 2; background: var(--ink); }
+
+        .masthead-byline {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            padding: 1rem 0;
+            border-top: 1px solid rgba(26,26,26,0.15);
+            border-bottom: 1px solid rgba(26,26,26,0.15);
+            margin-top: 1.5rem;
+        }
+
+        .masthead-byline span {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink-light);
+        }
+
+        .masthead-byline span strong {
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        .masthead-dot {
+            width: 3px;
+            height: 3px;
+            background: var(--red);
+            border-radius: 50%;
+        }
+
+        /* ─── INTRO ─────────────────────────────────── */
+        .intro-band {
+            background: var(--red);
+            padding: 1.2rem 5vw;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .intro-band p {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            color: #fff;
+            line-height: 1.5;
+        }
+
+        .intro-band-label {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.65);
+            white-space: nowrap;
+            border-right: 1px solid rgba(255,255,255,0.3);
+            padding-right: 2rem;
+        }
+
+        /* ─── ARTICLE SECTIONS ──────────────────────── */
+        .article-section {
+            padding: 5rem 5vw;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .article-section + .article-section {
+            border-top: 1px solid rgba(26,26,26,0.12);
+        }
+
+        /* Article header */
+        .article-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .article-kicker {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--red);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .article-kicker::before {
+            content: '';
+            display: inline-block;
+            width: 24px;
+            height: 2px;
+            background: var(--red);
+        }
+
+        .article-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4.5vw, 3.5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin-bottom: 0.8rem;
+        }
+
+        .article-deck {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--ink-mid);
+            line-height: 1.6;
+            max-width: 700px;
+            margin-bottom: 1.2rem;
+            border-left: 3px solid var(--red);
+            padding-left: 1.2rem;
+        }
+
+        .article-meta-row {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--ink);
+        }
+
+        .article-meta-row span {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink-light);
+        }
+
+        .article-meta-row span.author { color: var(--ink); font-weight: 600; }
+
+        /* Two-column layout for article content */
+        .article-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.8fr;
+            gap: 4rem;
+            margin-top: 2.5rem;
+            align-items: start;
+        }
+
+        /* Description column */
+        .article-description h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .article-description p {
+            font-size: 0.88rem;
+            font-weight: 300;
+            color: var(--ink-mid);
+            line-height: 1.85;
+            margin-bottom: 0.8rem;
+        }
+
+        .pull-quote {
+            margin: 1.5rem 0;
+            padding: 1.2rem 0;
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid rgba(26,26,26,0.2);
+        }
+
+        .pull-quote p {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.15rem !important;
+            font-weight: 400 !important;
+            color: var(--ink) !important;
+            line-height: 1.5 !important;
+        }
+
+        .pull-quote cite {
+            display: block;
+            font-family: 'DM Sans', sans-serif;
+            font-style: normal;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-top: 0.6rem;
+        }
+
+        /* PDF embed column */
+        .article-pdf-wrap {
+            position: relative;
+        }
+
+        .pdf-label {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--ink-light);
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pdf-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(26,26,26,0.15);
+        }
+
+        .pdf-embed {
+            width: 100%;
+            height: 680px;
+            border: 1px solid rgba(26,26,26,0.15);
+            display: block;
+        }
+
+        .pdf-fallback {
+            margin-top: 0.8rem;
+            text-align: right;
+        }
+
+        .pdf-fallback a {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--red);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: color 0.25s;
+        }
+
+        .pdf-fallback a:hover { color: var(--red-dark); }
+
+        /* ─── BACK LINK ─────────────────────────────── */
+        .back-section {
+            padding: 4rem 5vw;
+            background: var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .back-section p {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1rem;
+            color: rgba(245,240,232,0.5);
+        }
+
+        .back-link {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #e8c9a0;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: color 0.25s;
+        }
+
+        .back-link:hover { color: #fff; }
+
+        /* ─── RESPONSIVE ────────────────────────────── */
+        @media (max-width: 900px) {
+            .article-layout {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .pdf-embed { height: 500px; }
+        }
+
+        @media (max-width: 600px) {
+            .masthead-title { font-size: 2.5rem; }
+            .masthead-byline { flex-wrap: wrap; gap: 1rem; }
+            .nav-date { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ── NAVIGATION ─────────────────────────────── -->
+    <nav>
+        <a href="index.html#work" class="nav-back">← Portfolio</a>
+        <span class="nav-title">Editorial &amp; PR Work</span>
+        <span class="nav-date">Daniel Lafleur - 2024</span>
+    </nav>
+
+    <!-- ── MASTHEAD ───────────────────────────────── -->
+    <header class="masthead">
+        <h1 class="masthead-title">Editorial<br>&amp; PR Writing</h1>
+        <p class="masthead-sub">Published articles and institutional communications by Daniel Lafleur</p>
+
+        <div class="masthead-byline">
+            <span>By <strong>Daniel Lafleur</strong></span>
+            <div class="masthead-dot"></div>
+            <span>2024 &ndash; 2025</span>
+        </div>
+    </header>
+
+    <!-- ── INTRO BAND ──────────────────────────────── -->
+    <div class="intro-band">
+        <span class="intro-band-label">About This Work</span>
+        <p>
+            From student profiles to official press releases in partnership with the City of Kingston, these pieces demonstrate a range of written communication skills across journalism and public relations.
+        </p>
+    </div>
+
+    <!-- ── ARTICLE 1: MILO PERON ───────────────────── -->
+    <section class="article-section">
+        <div class="article-header">
+            <span class="article-kicker">Feature Article</span>
+            <h2 class="article-title">
+                Milo Peron: The Student from Overseas<br>Who Came to SLC With a Mission
+            </h2>
+            <p class="article-deck">
+                A profile of a French-born business and marketing student who arrived in Canada with an entrepreneurial spirit - and a firm belief that soft skills matter more than any certificate.
+            </p>
+            <div class="article-meta-row">
+                <span class="author">Daniel Lafleur</span>
+                <span>Feature Writing</span>
+                <span>St. Lawrence College</span>
+                <span>2024</span>
+            </div>
+        </div>
+
+        <div class="article-layout">
+            <div class="article-description">
+                <h3>About This Piece</h3>
+                <p>
+                    Written in a magazine-profile style, the piece demonstrates the ability to conduct and synthesize interviews, build narrative structure around a subject, and translate a personal story into content that resonates with student and young professional audiences. It was peer-reviewed by industry experts, though not formally published.
+                </p>
+
+                <div class="pull-quote">
+                    <p>&ldquo;Soft skills are more important than hard skills. They are harder to learn; but they&rsquo;re the skills that set you apart.&rdquo;</p>
+                    <cite>- Milo Peron, as quoted in the article</cite>
+                </div>
+
+                <p>
+                    What makes this profile compelling is how Peron's cross-cultural perspective reframes the college experience itself — not as credential-building, but as a proving ground for adaptability, initiative, and the kind of self-awareness that no course can fully teach.
+                </p>
+            </div>
+
+            <div class="article-pdf-wrap">
+                <p class="pdf-label">Full Article - PDF</p>
+                <embed
+                    src="Assets/Basic%20Articles/Milo%20Peron%20article.pdf"
+                    type="application/pdf"
+                    class="pdf-embed"
+                    title="Milo Peron Article by Daniel Lafleur"
+                >
+                <div class="pdf-fallback">
+                    <a href="Assets/Basic%20Articles/Milo%20Peron%20article.pdf" target="_blank">
+                        Open in new tab ↗
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── ARTICLE 2: PRESS RELEASE ────────────────── -->
+    <section class="article-section">
+        <div class="article-header">
+            <span class="article-kicker">Press Release - Official</span>
+            <h2 class="article-title">
+                City of Kingston Music Office Partners with<br>St. Lawrence College on Music Promotion Program
+            </h2>
+            <p class="article-deck">
+                An official press release announcing a new partnership between the City of Kingston&rsquo;s Music Office and SLC&rsquo;s AMC program - giving students hands-on experience promoting Kingston-area musicians.
+            </p>
+            <div class="article-meta-row">
+                <span class="author">Daniel Lafleur</span>
+                <span>Press Release</span>
+                <span>City of Kingston &middot; Tourism Kingston</span>
+                <span>October 18, 2024</span>
+            </div>
+        </div>
+
+        <div class="article-layout">
+            <div class="article-description">
+                <h3>About This Piece</h3>
+                <p>
+                    I wrote a formal press release that required a clear, structured writing style and attention to tone, accuracy, and clarity. The piece developed my ability to communicate information in a professional format while maintaining consistency with brand messaging.
+                </p>
+
+                <div class="pull-quote">
+                    <p>&ldquo;This collaboration offers invaluable real-world experience for these students while also serving the Kingston music community.&rdquo;</p>
+                    <cite>- Kathy Patterson, SLC AMC Program Coordinator</cite>
+                </div>
+
+                <p>
+                    The document demonstrates command of institutional voice and press release convention - including quote attribution, program details, contact information, and a boilerplate organization summary.
+                </p>
+            </div>
+
+            <div class="article-pdf-wrap">
+                <p class="pdf-label">Full Press Release - PDF</p>
+                <embed
+                    src="Assets/Basic%20Articles/Press%20Release%20-%20Daniel%20Lafleur.pdf"
+                    type="application/pdf"
+                    class="pdf-embed"
+                    title="Press Release by Daniel Lafleur"
+                >
+                <div class="pdf-fallback">
+                    <a href="Assets/Basic%20Articles/Press%20Release%20-%20Daniel%20Lafleur.pdf" target="_blank">
+                        Open in new tab ↗
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── BACK ────────────────────────────────────── -->
+    <div class="back-section">
+        <p>&ldquo;The best writing serves its reader, not its author.&rdquo;</p>
+        <a href="index.html#work" class="back-link">← Back to Portfolio</a>
+    </div>
+
+</body>
+</html>

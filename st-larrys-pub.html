@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>St. Larry's Pub - Daniel Lafleur</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --void:      #06040a;
+            --dark:      #0d0b14;
+            --panel:     #110e1a;
+            --amber:     #f5a623;
+            --amber-dim: rgba(245, 166, 35, 0.1);
+            --neon:      #ff2d78;
+            --neon-dim:  rgba(255, 45, 120, 0.18);
+            --neon-cyan: #00d4ff;
+            --felt:      #1a5c30;
+            --felt-lit:  #247a3e;
+            --cream:     #f0e6d0;
+            --muted:     rgba(240, 230, 208, 0.45);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--void);
+            color: var(--cream);
+            font-family: 'Inter', sans-serif;
+            font-weight: 300;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ─── NAV ──────────────────────────────────── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5vw;
+            background: rgba(6, 4, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(245, 166, 35, 0.12);
+        }
+
+        .nav-back {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--amber);
+            text-decoration: none;
+            transition: color 0.25s;
+        }
+
+        .nav-back:hover { color: #fff; }
+
+        .nav-brand {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            letter-spacing: 0.12em;
+            color: var(--cream);
+        }
+
+        .nav-sub {
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(240, 230, 208, 0.3);
+        }
+
+        /* ─── HERO ─────────────────────────────────── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 5vw 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Atmospheric bar lighting - warm amber orbs like overhead bulbs */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 28% 35% at 18% 22%, rgba(245,166,35,0.1) 0%, transparent 65%),
+                radial-gradient(ellipse 22% 28% at 82% 18%, rgba(245,166,35,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse 35% 25% at 50% 90%, rgba(26,92,48,0.2) 0%, transparent 65%),
+                radial-gradient(ellipse 60% 50% at 50% 50%, rgba(13,11,20,0) 0%, var(--void) 100%);
+            pointer-events: none;
+        }
+
+        /* Subtle grain texture */
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+            background-size: 200px 200px;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .hero-content { position: relative; z-index: 1; }
+
+        /* Pool table felt strip at bottom of hero */
+        .felt-strip {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 6px;
+            background: linear-gradient(90deg,
+                transparent,
+                var(--felt) 15%,
+                var(--felt-lit) 50%,
+                var(--felt) 85%,
+                transparent
+            );
+            box-shadow: 0 -4px 24px rgba(26, 92, 48, 0.35);
+        }
+
+        /* Overhead light bulb dots */
+        .bulbs {
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 8vw;
+            pointer-events: none;
+        }
+
+        .bulb {
+            width: 6px;
+            height: 6px;
+            background: var(--amber);
+            border-radius: 50%;
+            box-shadow:
+                0 0 8px 2px rgba(245,166,35,0.6),
+                0 0 24px 6px rgba(245,166,35,0.2),
+                0 2px 60px 0 rgba(245,166,35,0.12);
+            position: relative;
+            top: 18px;
+        }
+
+        /* Hanging wire from each bulb */
+        .bulb::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 20px;
+            background: linear-gradient(to bottom, rgba(245,166,35,0.15), rgba(245,166,35,0.4));
+        }
+
+        /* Main title */
+        .hero-eyebrow {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--amber);
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(4.5rem, 14vw, 11rem);
+            letter-spacing: 0.06em;
+            line-height: 0.92;
+            color: var(--cream);
+            margin-bottom: 0.4rem;
+        }
+
+        .hero-title .neon-word {
+            color: var(--neon);
+            text-shadow:
+                0 0 8px rgba(255, 45, 120, 0.7),
+                0 0 24px rgba(255, 45, 120, 0.35),
+                0 0 60px rgba(255, 45, 120, 0.15);
+        }
+
+        .hero-sub {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(1.1rem, 3vw, 1.8rem);
+            letter-spacing: 0.35em;
+            color: rgba(240, 230, 208, 0.35);
+            margin-bottom: 2.5rem;
+            text-transform: uppercase;
+        }
+
+        .hero-desc {
+            font-size: 0.88rem;
+            font-weight: 300;
+            color: var(--muted);
+            max-width: 440px;
+            margin: 0 auto 3rem;
+            line-height: 1.85;
+        }
+
+        /* Pool table divider in hero */
+        .hero-felt-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-felt-divider::before,
+        .hero-felt-divider::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--felt-lit));
+        }
+
+        .hero-felt-divider::after {
+            background: linear-gradient(to left, transparent, var(--felt-lit));
+        }
+
+        .pool-ball {
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle at 35% 35%, #fff 0%, var(--neon) 60%, #a01040 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 6px rgba(255,45,120,0.5);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: rgba(245, 166, 35, 0.4);
+            z-index: 1;
+        }
+
+        .hero-scroll::after {
+            content: '';
+            width: 1px;
+            height: 32px;
+            background: linear-gradient(to bottom, rgba(245,166,35,0.4), transparent);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        /* ─── BRIEF SECTION ─────────────────────────── */
+        .brief {
+            padding: 6rem 5vw;
+            background: var(--panel);
+            position: relative;
+        }
+
+        .brief::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--felt-lit), transparent);
+        }
+
+        .brief-inner {
+            max-width: 760px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .brief-tag {
+            display: inline-block;
+            font-size: 0.62rem;
+            font-weight: 600;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--felt-lit);
+            border: 1px solid rgba(36,122,62,0.4);
+            padding: 0.35rem 1rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .brief h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            letter-spacing: 0.06em;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .brief p {
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: var(--muted);
+            line-height: 1.9;
+            margin-bottom: 0.9rem;
+        }
+
+        .brief-meta {
+            display: flex;
+            justify-content: center;
+            gap: 3.5rem;
+            margin-top: 3rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            flex-wrap: wrap;
+        }
+
+        .meta-item label {
+            display: block;
+            font-size: 0.58rem;
+            font-weight: 600;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 0.4rem;
+        }
+
+        .meta-item span {
+            font-size: 0.85rem;
+            color: var(--cream);
+        }
+
+        /* ─── POOL TABLE BREAK ──────────────────────── */
+        .pool-break {
+            height: 4px;
+            background: linear-gradient(90deg,
+                var(--void),
+                var(--felt) 20%,
+                var(--felt-lit) 50%,
+                var(--felt) 80%,
+                var(--void)
+            );
+            box-shadow: 0 0 20px rgba(26,92,48,0.4);
+        }
+
+        /* ─── EVENTS SECTION ────────────────────────── */
+        .events {
+            padding: 6rem 5vw;
+            background: var(--dark);
+        }
+
+        .events-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .events-header h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.8rem;
+            letter-spacing: 0.1em;
+            color: var(--cream);
+            white-space: nowrap;
+        }
+
+        .events-header h2 span {
+            color: var(--neon);
+            text-shadow:
+                0 0 10px rgba(255,45,120,0.5),
+                0 0 30px rgba(255,45,120,0.2);
+        }
+
+        .events-header::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, rgba(255,45,120,0.3), transparent);
+        }
+
+        /* Poster grid - lit on a dark wall */
+        .poster-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .poster-slot {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* The "wall" container with spotlight from above */
+        .poster-spotlight {
+            position: relative;
+            padding-top: 48px;
+        }
+
+        /* Spotlight beam from top */
+        .poster-spotlight::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120%;
+            height: 100%;
+            background: radial-gradient(ellipse 55% 40% at 50% 0%,
+                rgba(245,166,35,0.14) 0%,
+                rgba(245,166,35,0.04) 40%,
+                transparent 70%
+            );
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Light source dot */
+        .poster-spotlight::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 8px;
+            background: var(--amber);
+            border-radius: 50%;
+            box-shadow:
+                0 0 8px 3px rgba(245,166,35,0.7),
+                0 0 24px 8px rgba(245,166,35,0.25);
+            z-index: 1;
+        }
+
+        .poster-img-wrap {
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            box-shadow:
+                0 8px 32px rgba(0,0,0,0.7),
+                0 2px 8px rgba(0,0,0,0.5);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .poster-slot:hover .poster-img-wrap {
+            transform: translateY(-4px);
+            box-shadow:
+                0 16px 48px rgba(0,0,0,0.7),
+                0 4px 12px rgba(255,45,120,0.15);
+        }
+
+        .poster-img-wrap img {
+            width: 100%;
+            display: block;
+            transition: filter 0.4s;
+        }
+
+        .poster-slot:hover .poster-img-wrap img {
+            filter: brightness(1.08) saturate(1.05);
+        }
+
+        /* Event info below poster */
+        .poster-info {
+            padding: 1.5rem 0 0;
+        }
+
+        .poster-event-type {
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--amber);
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        .poster-event-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 0.06em;
+            color: var(--cream);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .poster-event-desc {
+            font-size: 0.8rem;
+            font-weight: 300;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* ─── BAR ATMOSPHERE STRIP ──────────────────── */
+        .atmosphere {
+            padding: 5rem 5vw;
+            background: var(--panel);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .atmosphere::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 40% 60% at 0% 50%, rgba(245,166,35,0.05) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 60% at 100% 50%, rgba(245,166,35,0.05) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .atmosphere-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1px 1fr 1px 1fr;
+            gap: 0;
+            align-items: center;
+            text-align: center;
+        }
+
+        .atm-divider {
+            height: 60px;
+            background: rgba(255,255,255,0.06);
+        }
+
+        .atm-item {}
+
+        .atm-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.5rem;
+            letter-spacing: 0.04em;
+            line-height: 1;
+            color: var(--neon);
+            text-shadow:
+                0 0 10px rgba(255,45,120,0.4),
+                0 0 30px rgba(255,45,120,0.15);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .atm-label {
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* ─── BACK SECTION ──────────────────────────── */
+        .back-section {
+            padding: 5rem 5vw;
+            background: var(--void);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            position: relative;
+        }
+
+        .back-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,45,120,0.25), transparent);
+        }
+
+        .back-quote {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            letter-spacing: 0.12em;
+            color: rgba(240,230,208,0.08);
+            user-select: none;
+        }
+
+        .back-link {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--amber);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: color 0.25s;
+        }
+
+        .back-link:hover { color: #fff; }
+
+        /* ─── RESPONSIVE ────────────────────────────── */
+        @media (max-width: 900px) {
+            .poster-grid {
+                grid-template-columns: 1fr;
+                max-width: 420px;
+            }
+
+            .atmosphere-inner {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .atm-divider { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            .bulbs { display: none; }
+            .back-quote { display: none; }
+            .brief-meta { gap: 2rem; }
+            .hero-title { font-size: 4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ── NAVIGATION ──────────────────────────────── -->
+    <nav>
+        <a href="index.html#work" class="nav-back">← Portfolio</a>
+        <span class="nav-brand">Daniel Lafleur</span>
+        <span class="nav-sub">St. Larry&rsquo;s Pub</span>
+    </nav>
+
+    <!-- ── HERO ────────────────────────────────────── -->
+    <section class="hero">
+
+        <!-- Overhead bar bulbs -->
+        <div class="bulbs">
+            <div class="bulb"></div>
+            <div class="bulb"></div>
+            <div class="bulb"></div>
+            <div class="bulb"></div>
+            <div class="bulb"></div>
+        </div>
+
+        <div class="hero-content">
+            <span class="hero-eyebrow">Event Marketing - Kingston, ON</span>
+
+            <h1 class="hero-title">
+                St. <span class="neon-word">Larry&rsquo;s</span><br>Pub
+            </h1>
+
+            <p class="hero-sub">Pool Tables &middot; Live Events &middot; Good Times</p>
+
+            <div class="hero-felt-divider">
+                <div class="pool-ball"></div>
+            </div>
+
+            <p class="hero-desc">
+                A campaign for Kingston&rsquo;s liveliest campus bar - where dim lighting, the crack of pool balls, and the buzz of a packed room set the scene for unforgettable student nights.
+            </p>
+        </div>
+
+        <div class="felt-strip"></div>
+        <div class="hero-scroll">Scroll</div>
+    </section>
+
+    <!-- ── PROJECT BRIEF ───────────────────────────── -->
+    <section class="brief">
+        <div class="brief-inner">
+            <span class="brief-tag">Project Overview</span>
+            <h2>Designing for the Energy<br>of a Packed Bar</h2>
+            <p>
+                St. Larry&rsquo;s Pub is the social heartbeat of St. Lawrence College. My brief was to design a series of event promotional posters that would cut through campus noise and pull students off their couches and through the door.
+            </p>
+            <p>
+                Each event had its own personality - from the retro neon glow of Bingo Night to the theatrical curtain-and-spotlight drama of Stand-Up Comedy. The challenge was giving each poster a distinct visual identity while keeping them unmistakably part of the same venue&rsquo;s family.
+            </p>
+
+            <div class="brief-meta">
+                <div class="meta-item">
+                    <label>Deliverables</label>
+                    <span>3 Event Posters</span>
+                </div>
+                <div class="meta-item">
+                    <label>Venue</label>
+                    <span>St. Larry&rsquo;s Pub, SLC</span>
+                </div>
+                <div class="meta-item">
+                    <label>Year</label>
+                    <span>2023 &ndash; 2024</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pool table accent rule -->
+    <div class="pool-break"></div>
+
+    <!-- ── EVENT POSTERS ────────────────────────────── -->
+    <section class="events">
+        <div class="events-header">
+            <h2>Event <span>Nights</span></h2>
+        </div>
+
+        <div class="poster-grid">
+
+            <div class="poster-slot">
+                <div class="poster-spotlight">
+                    <div class="poster-img-wrap">
+                        <img src="Assets/St.%20Larrys%20Pub/Bingo%20Night%20SLC.png" alt="Bingo Night">
+                    </div>
+                </div>
+                <div class="poster-info">
+                    <span class="poster-event-type">Community Night</span>
+                    <span class="poster-event-name">Bingo Night</span>
+                    <p class="poster-event-desc">
+                        Free-entry bingo reimagined with neon vibes. The retro neon aesthetic matches the electric atmosphere of a busy Thursday night at St. Larry&rsquo;s.
+                    </p>
+                </div>
+            </div>
+
+            <div class="poster-slot">
+                <div class="poster-spotlight">
+                    <div class="poster-img-wrap">
+                        <img src="Assets/St.%20Larrys%20Pub/St.%20Larry%E2%80%99s%20charity.png" alt="Charity Night">
+                    </div>
+                </div>
+                <div class="poster-info">
+                    <span class="poster-event-type">Fundraiser</span>
+                    <span class="poster-event-name">Charity Night</span>
+                    <p class="poster-event-desc">
+                        A night that brings the campus community together for a good cause. Warm, inviting design that keeps the focus on participation and generosity.
+                    </p>
+                </div>
+            </div>
+
+            <div class="poster-slot">
+                <div class="poster-spotlight">
+                    <div class="poster-img-wrap">
+                        <img src="Assets/St.%20Larrys%20Pub/Stand%20Up%20Night.png" alt="Stand-Up Comedy Night">
+                    </div>
+                </div>
+                <div class="poster-info">
+                    <span class="poster-event-type">Live Entertainment</span>
+                    <span class="poster-event-name">Stand-Up Comedy</span>
+                    <p class="poster-event-desc">
+                        Theatrical stage curtains and a spotlight microphone set the tone. Hosted by Daniel Lafleur himself - the poster mirrors the showbiz energy of the night.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ── STATS ────────────────────────────────────── -->
+    <section class="atmosphere">
+        <div class="atmosphere-inner">
+            <div class="atm-item">
+                <span class="atm-num">3</span>
+                <span class="atm-label">Events Promoted</span>
+            </div>
+            <div class="atm-divider"></div>
+            <div class="atm-item">
+                <span class="atm-num">SLC</span>
+                <span class="atm-label">Campus Pub, Kingston</span>
+            </div>
+            <div class="atm-divider"></div>
+            <div class="atm-item">
+                <span class="atm-num">100+</span>
+                <span class="atm-label">Students Per Event</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── BACK ─────────────────────────────────────── -->
+    <div class="back-section">
+        <span class="back-quote">St. Larry&rsquo;s Pub - Kingston ON</span>
+        <a href="index.html#work" class="back-link">← Back to Portfolio</a>
+    </div>
+
+</body>
+</html>

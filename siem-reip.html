@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siem Reip - Daniel Lafleur</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --deep:    #0d0800;
+            --brown:   #1f1008;
+            --saffron: #f4a026;
+            --gold:    #e8c984;
+            --gold-dim:#a07820;
+            --green:   #2d6a4f;
+            --green-lt:#3d8a65;
+            --cream:   #f5ede0;
+            --muted:   rgba(245, 237, 224, 0.55);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--deep);
+            color: var(--cream);
+            font-family: 'Nunito Sans', sans-serif;
+            font-weight: 300;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ─── NAV ────────────────────────────────── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5vw;
+            background: rgba(13, 8, 0, 0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(244, 160, 38, 0.12);
+        }
+
+        .nav-back {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--saffron);
+            text-decoration: none;
+            transition: color 0.25s;
+        }
+
+        .nav-back:hover { color: var(--gold); }
+
+        .nav-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            color: var(--cream);
+        }
+
+        .nav-tag {
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(244, 160, 38, 0.45);
+        }
+
+        /* ─── HERO ───────────────────────────────── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 5vw 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Warm radial glow background */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 70% 60% at 50% 70%, rgba(244, 160, 38, 0.09) 0%, transparent 65%),
+                radial-gradient(ellipse 50% 40% at 20% 30%, rgba(45, 106, 79, 0.07) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        /* Decorative large circle */
+        .hero-circle {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            border: 1px solid rgba(244, 160, 38, 0.06);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .hero-circle-2 {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            border: 1px solid rgba(244, 160, 38, 0.035);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .hero-content { position: relative; }
+
+        .hero-ornament {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            letter-spacing: 0.5em;
+            color: var(--saffron);
+            opacity: 0.6;
+            display: block;
+            margin-bottom: 2rem;
+        }
+
+        .hero-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(4rem, 12vw, 10rem);
+            font-weight: 300;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            line-height: 1;
+            color: var(--cream);
+            margin-bottom: 0.4rem;
+        }
+
+        .hero-name-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 300;
+            color: var(--saffron);
+            letter-spacing: 0.08em;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-divider::before,
+        .hero-divider::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 1px;
+            background: rgba(244, 160, 38, 0.35);
+        }
+
+        .hero-divider-gem {
+            width: 6px;
+            height: 6px;
+            background: var(--saffron);
+            transform: rotate(45deg);
+        }
+
+        .hero-tagline {
+            font-size: 0.8rem;
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* ─── BRIEF ──────────────────────────────── */
+        .brief {
+            padding: 6rem 5vw;
+            background: var(--brown);
+            position: relative;
+        }
+
+        .brief::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(244, 160, 38, 0.3), transparent);
+        }
+
+        .brief-inner {
+            max-width: 760px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .brief-kicker {
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--saffron);
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+
+        .brief-inner h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            line-height: 1.25;
+            margin-bottom: 1.5rem;
+        }
+
+        .brief-inner p {
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: var(--muted);
+            line-height: 1.9;
+            margin-bottom: 1rem;
+        }
+
+        .brief-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 2.5rem;
+        }
+
+        .brief-tag {
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--saffron);
+            padding: 0.4rem 1rem;
+            border: 1px solid rgba(244, 160, 38, 0.3);
+        }
+
+        /* ─── IMAGE SHOWCASE ─────────────────────── */
+        .showcase {
+            padding: 6rem 5vw;
+        }
+
+        .showcase-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .showcase-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 400;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--saffron);
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .showcase-card {
+            position: relative;
+        }
+
+        /* Gold frame with glow */
+        .showcase-img-wrap {
+            position: relative;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--saffron), var(--gold-dim), var(--saffron));
+        }
+
+        .showcase-img-wrap::after {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border: 1px solid rgba(244, 160, 38, 0.15);
+            pointer-events: none;
+        }
+
+        .showcase-img-wrap img {
+            width: 100%;
+            display: block;
+            transition: filter 0.5s;
+        }
+
+        .showcase-card:hover .showcase-img-wrap img {
+            filter: brightness(1.05) saturate(1.08);
+        }
+
+        .showcase-card-body {
+            padding: 1.8rem 0 0;
+        }
+
+        .card-num {
+            font-size: 0.62rem;
+            font-weight: 600;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--saffron);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            color: var(--cream);
+            margin-bottom: 0.6rem;
+        }
+
+        .card-desc {
+            font-size: 0.85rem;
+            font-weight: 300;
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        .card-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(244, 160, 38, 0.12);
+        }
+
+        .card-detail-dot {
+            width: 5px;
+            height: 5px;
+            background: var(--saffron);
+            border-radius: 50%;
+        }
+
+        .card-detail span {
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold-dim);
+        }
+
+        /* ─── BACK SECTION ───────────────────────── */
+        .back-section {
+            padding: 5rem 5vw;
+            background: var(--brown);
+            text-align: center;
+            position: relative;
+        }
+
+        .back-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(244, 160, 38, 0.3), transparent);
+        }
+
+        .back-ornament {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: rgba(244, 160, 38, 0.2);
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+
+        .back-link {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--saffron);
+            text-decoration: none;
+            transition: color 0.25s;
+        }
+
+        .back-link:hover { color: var(--gold); }
+
+        /* ─── RESPONSIVE ─────────────────────────── */
+        @media (max-width: 768px) {
+            .showcase-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .hero-circle, .hero-circle-2 { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ── NAVIGATION ─────────────────────────────── -->
+    <nav>
+        <a href="index.html#work" class="nav-back">← Portfolio</a>
+        <span class="nav-logo">Daniel Lafleur</span>
+        <span class="nav-tag">Siem Reip</span>
+    </nav>
+
+    <!-- ── HERO ───────────────────────────────────── -->
+    <section class="hero">
+        <div class="hero-circle"></div>
+        <div class="hero-circle-2"></div>
+
+        <div class="hero-content">
+            <span class="hero-ornament">&#10022; &nbsp; &#10022; &nbsp; &#10022;</span>
+            <h1 class="hero-name">Siem<br>Reip</h1>
+            <p class="hero-name-sub">Thai &amp; Cambodian Cuisine</p>
+            <div class="hero-divider">
+                <div class="hero-divider-gem"></div>
+            </div>
+            <p class="hero-tagline">Graphic Design &middot; Food &amp; Beverage &middot; Kingston, ON</p>
+        </div>
+    </section>
+
+    <!-- ── BRIEF ──────────────────────────────────── -->
+    <section class="brief">
+        <div class="brief-inner">
+            <span class="brief-kicker">Project Overview</span>
+            <h2>Bringing Weekly Specials<br>to Life Through Visual Design</h2>
+            <p>
+                Siem Reip Restaurant tasked me with creating a series of promotional graphics to drive awareness of their weekly specials. The goal: appetite-stimulating visuals that communicate the discount clearly and feel consistent with the restaurant&rsquo;s warm, Southeast Asian identity.
+            </p>
+            <p>
+                Each piece was designed as a vertical-format social media asset, optimized for Instagram Stories and feed posts. The designs balance bold promotional messaging with culturally resonant visual cues - earthy tones, organic shapes, and food-forward photography.
+            </p>
+            <div class="brief-tags">
+                <span class="brief-tag">Social Media Graphics</span>
+                <span class="brief-tag">Promotional Design</span>
+                <span class="brief-tag">Food &amp; Beverage</span>
+                <span class="brief-tag">Instagram</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── IMAGE SHOWCASE ─────────────────────────── -->
+    <section class="showcase">
+        <div class="showcase-header">
+            <h2>Campaign Graphics</h2>
+        </div>
+
+        <div class="showcase-grid">
+
+            <div class="showcase-card">
+                <div class="showcase-img-wrap">
+                    <img src="Assets/Siem%20Reip/Pad%20Thai%20Special%20Promo.png" alt="Pad Thai Special Promo">
+                </div>
+                <div class="showcase-card-body">
+                    <span class="card-num">Piece 01</span>
+                    <h3 class="card-title">Pad Thai Special Promo</h3>
+                    <p class="card-desc">
+                        A Wednesday weekly promotion graphic designed to showcase the signature Pad Thai dish with a prominent 20% discount badge. Warm beige tones with bold red accents create strong visual hierarchy in a crowded social feed.
+                    </p>
+                    <div class="card-detail">
+                        <div class="card-detail-dot"></div>
+                        <span>Instagram Story &middot; Vertical Format</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="showcase-card">
+                <div class="showcase-img-wrap">
+                    <img src="Assets/Siem%20Reip/Thai%20Red%20Curry%20Chicken.png" alt="Thai Red Curry Chicken">
+                </div>
+                <div class="showcase-card-body">
+                    <span class="card-num">Piece 02</span>
+                    <h3 class="card-title">Thai Red Curry Chicken</h3>
+                    <p class="card-desc">
+                        Part of the Wednesday Weekly series, this graphic introduces a new menu item with a radial label layout and a temple silhouette motif to reinforce the restaurant&rsquo;s Southeast Asian identity. Peach and orange tones evoke warmth and appetite.
+                    </p>
+                    <div class="card-detail">
+                        <div class="card-detail-dot"></div>
+                        <span>Instagram Post &middot; Square Format</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ── BACK ────────────────────────────────────── -->
+    <div class="back-section">
+        <span class="back-ornament">&#10022;</span>
+        <a href="index.html#work" class="back-link">← Back to Portfolio</a>
+    </div>
+
+</body>
+</html>
